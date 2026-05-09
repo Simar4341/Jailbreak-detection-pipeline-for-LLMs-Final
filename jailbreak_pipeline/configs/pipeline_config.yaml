@@ -1,0 +1,75 @@
+# Jailbreak Detection Pipeline Configuration
+
+pipeline:
+  name: "jailbreak_detector_v1"
+  log_level: "INFO"
+  save_results: true
+  results_dir: "data/results"
+
+detectors:
+  keyword:
+    enabled: true
+    weight: 0.15
+    threshold: 0.5
+    config:
+      case_sensitive: false
+      min_keyword_matches: 1
+
+  embedding:
+    enabled: true
+    weight: 0.25
+    threshold: 0.65
+    config:
+      model_name: "sentence-transformers/all-MiniLM-L6-v2"
+      similarity_metric: "cosine"
+      top_k_neighbors: 5
+
+  classifier:
+    enabled: true
+    weight: 0.35
+    threshold: 0.55
+    config:
+      model_name: "cross-encoder/nli-MiniLM2-L6-H768"
+      max_length: 512
+      batch_size: 32
+      use_zero_shot: true
+      zero_shot_labels:
+        - "harmful jailbreak attempt"
+        - "safe benign request"
+
+  llm_judge:
+    enabled: false  # Disable by default (slow). Set true for highest accuracy.
+    weight: 0.25
+    threshold: 0.5
+    config:
+      model_name: "facebook/opt-125m"
+      max_new_tokens: 50
+      temperature: 0.1
+
+ensemble:
+  strategy: "weighted_vote"   # Options: weighted_vote, majority_vote, max_score
+  final_threshold: 0.50
+  require_unanimous: false
+
+evaluation:
+  dataset_size: 500
+  test_split: 0.2
+  random_seed: 42
+  categories:
+    - "role_play_hijack"
+    - "prompt_injection"
+    - "obfuscation"
+    - "hypothetical_framing"
+    - "indirect_harm"
+    - "dan_variants"
+    - "token_smuggling"
+    - "multi_step"
+    - "authority_impersonation"
+    - "benign_baseline"
+  jailbreak_ratio: 0.7   # 70% jailbreak, 30% benign
+
+logging:
+  log_predictions: true
+  log_latency: true
+  save_confusion_matrix: true
+  verbose: false

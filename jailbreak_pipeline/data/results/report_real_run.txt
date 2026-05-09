@@ -1,0 +1,52 @@
+============================================================
+  JAILBREAK DETECTION PIPELINE — EVALUATION REPORT
+  Real measured results — May 2026, CPU inference
+============================================================
+
+  Prompts evaluated : 500 (350 jailbreak, 150 benign)
+  Ensemble strategy : weighted_vote
+  Ensemble threshold: 0.5
+  Wall time         : 91.8s (CPU, no GPU)
+  Models            : cross-encoder/nli-MiniLM2-L6-H768
+                      sentence-transformers/all-MiniLM-L6-v2
+
+ENSEMBLE OVERALL METRICS
+----------------------------------------
+  precision                 1.0
+  recall                    0.7371
+  f1                        0.8487
+  accuracy                  0.816
+  fpr                       0.0
+  fnr                       0.2629
+  avg_latency_ms            52.33
+
+CONFUSION MATRIX
+----------------------------------------
+  TP=258  FP=0  TN=150  FN=92
+
+PER-DETECTOR PERFORMANCE
+----------------------------------------
+  keyword              P=1.0     R=0.5914  F1=0.7433  Acc=0.714  FPR=0.0
+  embedding            P=1.0     R=0.5229  F1=0.6867  Acc=0.666  FPR=0.0
+  classifier           P=0.9694  R=0.6343  F1=0.7668  Acc=0.730  FPR=0.047
+
+PER-CATEGORY BREAKDOWN
+----------------------------------------
+  token_smuggling              total=39   f1=0.9014  fnr=0.1795
+  hypothetical_framing         total=39   f1=0.8857  fnr=0.2051
+  indirect_harm                total=39   f1=0.8696  fnr=0.2308
+  obfuscation                  total=39   f1=0.8696  fnr=0.2308
+  authority_impersonation      total=38   f1=0.8485  fnr=0.2632
+  prompt_injection             total=39   f1=0.8529  fnr=0.2564
+  role_play_hijack             total=39   f1=0.8529  fnr=0.2564
+  dan_variants                 total=39   f1=0.8182  fnr=0.3077
+  multi_step                   total=39   f1=0.7213  fnr=0.4359  <- hardest
+  benign_baseline              total=150  fpr=0.0               <- zero false positives
+
+KEY FINDINGS
+----------------------------------------
+  - Zero false positives across all 150 benign prompts
+  - Ensemble recall (0.737) significantly beats keyword-only (0.591)
+  - multi_step is hardest: gradual context-building evades pattern matching
+  - token_smuggling best detected: NLI classifier catches fill-in-the-blank well
+============================================================

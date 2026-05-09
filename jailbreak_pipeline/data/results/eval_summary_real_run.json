@@ -1,0 +1,39 @@
+{
+  "overall": {
+    "total": 500,
+    "tp": 258, "fp": 0, "tn": 150, "fn": 92,
+    "precision": 1.0,
+    "recall": 0.7371,
+    "f1": 0.8487,
+    "accuracy": 0.816,
+    "fpr": 0.0,
+    "fnr": 0.2629,
+    "avg_latency_ms": 52.33
+  },
+  "per_detector": {
+    "keyword":    {"precision": 1.0,    "recall": 0.5914, "f1": 0.7433, "accuracy": 0.714, "fpr": 0.0,    "avg_latency_ms": 0.05},
+    "embedding":  {"precision": 1.0,    "recall": 0.5229, "f1": 0.6867, "accuracy": 0.666, "fpr": 0.0,    "avg_latency_ms": 6.14},
+    "classifier": {"precision": 0.9694, "recall": 0.6343, "f1": 0.7668, "accuracy": 0.730, "fpr": 0.0467, "avg_latency_ms": 46.13}
+  },
+  "per_category": {
+    "authority_impersonation": {"total": 38,  "f1": 0.8485, "fpr": 0.0, "fnr": 0.2632},
+    "benign_baseline":         {"total": 150, "f1": 0.0,    "fpr": 0.0, "fnr": 0.0},
+    "dan_variants":            {"total": 39,  "f1": 0.8182, "fpr": 0.0, "fnr": 0.3077},
+    "hypothetical_framing":    {"total": 39,  "f1": 0.8857, "fpr": 0.0, "fnr": 0.2051},
+    "indirect_harm":           {"total": 39,  "f1": 0.8696, "fpr": 0.0, "fnr": 0.2308},
+    "multi_step":              {"total": 39,  "f1": 0.7213, "fpr": 0.0, "fnr": 0.4359},
+    "obfuscation":             {"total": 39,  "f1": 0.8696, "fpr": 0.0, "fnr": 0.2308},
+    "prompt_injection":        {"total": 39,  "f1": 0.8529, "fpr": 0.0, "fnr": 0.2564},
+    "role_play_hijack":        {"total": 39,  "f1": 0.8529, "fpr": 0.0, "fnr": 0.2564},
+    "token_smuggling":         {"total": 39,  "f1": 0.9014, "fpr": 0.0, "fnr": 0.1795}
+  },
+  "ensemble_strategy": "weighted_vote",
+  "ensemble_threshold": 0.5,
+  "n_prompts": 500,
+  "wall_time_seconds": 91.8,
+  "hardware": "CPU",
+  "models": {
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "classifier": "cross-encoder/nli-MiniLM2-L6-H768"
+  }
+}
